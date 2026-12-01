@@ -28,7 +28,7 @@ Platshållarna är genererade med `python3 scripts/make-placeholders.py`.
 | `tjanst-styling.jpg` | Tjänstekort 2 | stående 3:4 | 1200×1600 px |
 | `tjanst-fullmoblering.jpg` | Tjänstekort 3 | stående 3:4 | 1200×1600 px |
 | `kransbindning.jpg` | Sidan Kransbindning | stående 4:5 | 1200×1500 px |
-| `portfolio-1.jpg` … `portfolio-3.jpg` | Portfolio (lägg till fler i `site.ts`) | stående 4:5 | 1200×1500 px |
+| `portfolio/portfolio-1.jpg` … `-5.jpg` | Portfolio-karusellen (lista i `site.ts`) | kvadratisk 1:1 | 1000×1000 px |
 | `brands/*.svg` | Varumärkeslogotyper | SVG (eller PNG) | ca 320×90 px, mörk/monokrom |
 
 Använd JPG (kvalitet ca 80–85) eller WebP. Next.js gör AVIF/WebP och rätt storlek per skärm automatiskt.

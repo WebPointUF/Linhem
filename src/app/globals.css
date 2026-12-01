@@ -132,7 +132,7 @@
   --ease: cubic-bezier(0.65, 0, 0.25, 1);
   --move: 0.9s;                             /* tid för ett hopp */
   position: relative;
-  height: calc(var(--w) * 1.25 + 4rem);
+  height: calc(var(--w) + 4rem);
   perspective: 1500px;
   perspective-origin: 50% 40%;
   overflow: hidden;
@@ -145,7 +145,7 @@
   left: 50%;
   top: 2rem;
   width: var(--w);
-  height: calc(var(--w) * 1.25);
+  height: var(--w);
   margin-left: calc(var(--w) / -2);
   transform-style: preserve-3d;
   /* ett steg = en bild; negativt håll = medurs sett uppifrån */

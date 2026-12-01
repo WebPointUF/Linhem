@@ -63,12 +63,12 @@ export const brands = [
   { name: "tine k home", logo: "/images/brands/tine-k-home.svg" },
 ];
 
-// Portfolio-karusellen. TODO: ersätt med era egna portfoliobilder (stående, 4:5 passar bäst).
-// Lägg filerna i public/images/portfolio/ och peka ut dem här. 5–9 bilder ger en fin ring.
+// Portfolio-karusellen. Bilderna ligger i public/images/portfolio/ (kvadratiska bilder passar bäst).
+// Lägg till eller byt ut bilder här; 5–9 stycken ger en fin ring.
 export const portfolio = [
-  { src: "/images/hero.jpg", alt: "LinHems skyltfönster med lampa, ljuslykta och kuddar" },
-  { src: "/images/om-oss.jpg", alt: "Vita hortensior i en mörk vas på ett träbord i solljus" },
-  { src: "/images/tjanst-konsultation.jpg", alt: "Textilier, tvål och korgar i en låda" },
-  { src: "/images/tjanst-styling.jpg", alt: "Rum med matbord, stol och taklampa" },
-  { src: "/images/tjanst-fullmoblering.jpg", alt: "Fullmöblerat vardagsrum med soffa och soffbord" },
+  { src: "/images/portfolio/portfolio-1.jpg", alt: "Vardagsrum med linnesoffa, runt soffbord och svart taklampa" },
+  { src: "/images/portfolio/portfolio-2.jpg", alt: "Hall med vit arbetsplats, brun stol och utsikt genom dörröppning" },
+  { src: "/images/portfolio/portfolio-3.jpg", alt: "Grått kök med diskbänk, fönster och buketter" },
+  { src: "/images/portfolio/portfolio-4.jpg", alt: "Matsal med vit matgrupp, kristallkrona och skjutdörrar" },
+  { src: "/images/portfolio/portfolio-5.jpg", alt: "Arbetsplats vid fönster med brun designstol och grön växt" },
 ];
