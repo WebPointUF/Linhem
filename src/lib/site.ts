@@ -27,7 +27,6 @@ export const images = {
   styling: "/images/tjanst-styling.jpg",
   fullmoblering: "/images/tjanst-fullmoblering.jpg",
   kransbindning: "/images/kransbindning.jpg",
-  portfolio: ["/images/portfolio-1.jpg", "/images/portfolio-2.jpg", "/images/portfolio-3.jpg"],
 };
 
 export const services = [
@@ -62,4 +61,14 @@ export const brands = [
   { name: "TELL ME MORE", logo: "/images/brands/tell-me-more.svg" },
   { name: "COSTA NOVA PORTUGAL", logo: "/images/brands/costa-nova.svg" },
   { name: "tine k home", logo: "/images/brands/tine-k-home.svg" },
+];
+
+// Portfolio-karusellen. TODO: ersätt med era egna portfoliobilder (stående, 4:5 passar bäst).
+// Lägg filerna i public/images/portfolio/ och peka ut dem här. 5–9 bilder ger en fin ring.
+export const portfolio = [
+  { src: "/images/hero.jpg", alt: "LinHems skyltfönster med lampa, ljuslykta och kuddar" },
+  { src: "/images/om-oss.jpg", alt: "Vita hortensior i en mörk vas på ett träbord i solljus" },
+  { src: "/images/tjanst-konsultation.jpg", alt: "Textilier, tvål och korgar i en låda" },
+  { src: "/images/tjanst-styling.jpg", alt: "Rum med matbord, stol och taklampa" },
+  { src: "/images/tjanst-fullmoblering.jpg", alt: "Fullmöblerat vardagsrum med soffa och soffbord" },
 ];

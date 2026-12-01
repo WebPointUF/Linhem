@@ -123,3 +123,72 @@
   .live-hero-rays { animation: live-hero-rays-fade 18s ease-in-out infinite alternate; transform: none; }
   .live-hero-rays--b { animation-duration: 25s; animation-delay: -8s; }
 }
+
+/* ---------- PortfolioRing: 3D-karusell ---------- */
+.p3d-stage {
+  --w: clamp(190px, 24vw, 300px);          /* kortbredd */
+  --dur: 40s;                               /* ett varv */
+  --spread: 1.5;                            /* luft mellan korten (större = bredare ring) */
+  --r: calc(var(--w) * 0.5 / tan(180deg / var(--n)) * var(--spread)); /* ringens radie */
+  position: relative;
+  height: calc(var(--w) * 1.25 + 4rem);
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+  overflow: hidden;
+}
+@media (min-width: 768px) { .p3d-stage { --spread: 2.1; } }
+.p3d-ring {
+  position: absolute;
+  left: 50%;
+  top: 2rem;
+  width: var(--w);
+  height: calc(var(--w) * 1.25);
+  margin-left: calc(var(--w) / -2);
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1));
+  animation: p3d-spin var(--dur) linear infinite;
+}
+.p3d-card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: rgba(43, 38, 35, 0.2);
+  box-shadow: 0 18px 40px -18px rgba(43, 38, 35, 0.55);
+  transform: rotateY(calc(360deg / var(--n) * var(--i))) translateZ(var(--r));
+}
+/* Skuggning efter djup: mörkast längst bak, ingen längst fram */
+.p3d-shade {
+  position: absolute;
+  inset: 0;
+  background: #2b2623;
+  opacity: 0;
+  pointer-events: none;
+  animation: p3d-depth var(--dur) linear infinite;
+  animation-delay: calc(var(--dur) * (var(--i) / var(--n) - 1));
+}
+.p3d-stage:hover .p3d-ring,
+.p3d-stage:hover .p3d-shade,
+.p3d-stage:focus-within .p3d-ring,
+.p3d-stage:focus-within .p3d-shade { animation-play-state: paused; }
+
+@keyframes p3d-spin {
+  from { transform: translateZ(calc(var(--r) * -1)) rotateY(0deg); }
+  to   { transform: translateZ(calc(var(--r) * -1)) rotateY(-360deg); }
+}
+@keyframes p3d-depth {
+  0%   { opacity: 0; }
+  25%  { opacity: 0.38; }
+  50%  { opacity: 0.72; }
+  75%  { opacity: 0.38; }
+  100% { opacity: 0; }
+}
+
+.p3d-grid { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .p3d-stage { display: none; }
+  .p3d-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 640px) { .p3d-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1024px) { .p3d-grid { grid-template-columns: repeat(3, 1fr); } }
