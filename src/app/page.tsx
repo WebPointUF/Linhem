@@ -2,6 +2,7 @@ import Photo from "@/components/Photo";
 import LiveHero from "@/components/LiveHero";
 import Services from "@/components/Services";
 import HoursAndBrands from "@/components/HoursAndBrands";
+import ContactSection from "@/components/ContactSection";
 import { images } from "@/lib/site";
 
 export default function Home() {
@@ -33,6 +34,7 @@ export default function Home() {
 
       <Services />
       <HoursAndBrands />
+      <ContactSection />
     </>
   );
 }

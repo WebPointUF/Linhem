@@ -4,7 +4,7 @@ import { brands, site } from "@/lib/site";
 export default function HoursAndBrands() {
   return (
     <section className="bg-taupe text-cream">
-      <div className="mx-auto max-w-5xl px-5 pb-16 pt-4 text-center md:px-10 md:pb-24">
+      <div className="mx-auto max-w-5xl px-5 pb-14 pt-4 text-center md:px-10 md:pb-20">
         <div className="border-t border-cream/30 pt-14 md:pt-20">
           <h2 className="text-4xl md:text-6xl">Öppettider</h2>
           <p className="mt-6 text-lg">Välkommen till oss på {site.address}</p>
