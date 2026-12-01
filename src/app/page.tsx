@@ -10,7 +10,7 @@ export default function Home() {
       {/* HERO – ersätt public/images/hero.jpg. Rekommenderat 2400×1400 px, motivet nära mitten. */}
       <section aria-label="LinHem" className="relative h-[60vh] w-full md:h-[85vh]">
         <h1 className="sr-only">LinHem – inredning och homestyling i Linköping</h1>
-        <LiveHero src={images.hero} alt="LinHems skyltfönster med lampa, ljuslykta och kuddar" focus="object-[50%_55%]" />
+        <LiveHero src={images.hero} alt="LinHems skyltfönster med lampa, ljuslykta och kuddar" focus="object-[50%_52%]" />
       </section>
 
       <section id="om-oss" aria-labelledby="om-oss-rubrik" className="bg-taupe text-cream">
