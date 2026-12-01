@@ -39,7 +39,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { animation: none !important; transition: none !important; }
+    * { transition: none !important; }
   }
 }
 
@@ -114,9 +114,12 @@
   100% { opacity: 0.18; transform: translate3d(5%, 1%, 0); }
 }
 
-/* Stilla bild med ett fast, mjukt sken när rörelse är avstängd */
+/* Reducerad rörelse: ingen zoom eller förflyttning, bara ett mycket långsamt ljusskifte (enbart opacitet) */
+@keyframes live-hero-glow-fade { from { opacity: 0.25; } to { opacity: 0.6; } }
+@keyframes live-hero-rays-fade { from { opacity: 0.08; } to { opacity: 0.26; } }
 @media (prefers-reduced-motion: reduce) {
-  .live-hero-img  { animation: none !important; transform: none; }
-  .live-hero-glow { animation: none !important; opacity: 0.4; }
-  .live-hero-rays { animation: none !important; opacity: 0.18; }
+  .live-hero-img  { animation: none; transform: none; will-change: auto; }
+  .live-hero-glow { animation: live-hero-glow-fade 14s ease-in-out infinite alternate; transform: none; }
+  .live-hero-rays { animation: live-hero-rays-fade 18s ease-in-out infinite alternate; transform: none; }
+  .live-hero-rays--b { animation-duration: 25s; animation-delay: -8s; }
 }
