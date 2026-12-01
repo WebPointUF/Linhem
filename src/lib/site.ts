@@ -64,11 +64,16 @@ export const brands = [
 ];
 
 // Portfolio-karusellen. Bilderna ligger i public/images/portfolio/ (kvadratiska bilder passar bäst).
-// Lägg till eller byt ut bilder här; 5–9 stycken ger en fin ring.
+// Lägg till eller byt ut bilder här; 8–17 stycken ger en fin ring.
 export const portfolio = [
   { src: "/images/portfolio/portfolio-1.jpg", alt: "Vardagsrum med linnesoffa, runt soffbord och svart taklampa" },
   { src: "/images/portfolio/portfolio-2.jpg", alt: "Hall med vit arbetsplats, brun stol och utsikt genom dörröppning" },
   { src: "/images/portfolio/portfolio-3.jpg", alt: "Grått kök med diskbänk, fönster och buketter" },
   { src: "/images/portfolio/portfolio-4.jpg", alt: "Matsal med vit matgrupp, kristallkrona och skjutdörrar" },
   { src: "/images/portfolio/portfolio-5.jpg", alt: "Arbetsplats vid fönster med brun designstol och grön växt" },
+  { src: "/images/portfolio/portfolio-6.jpg", alt: "Vardagsrum med rund spegel, träskåp, ljus soffa och svart taklampa" },
+  { src: "/images/portfolio/portfolio-7.jpg", alt: "Soffgrupp under en stor svart taklampa med kvistar i vas på soffbordet" },
+  { src: "/images/portfolio/portfolio-8.jpg", alt: "Bouclésoffa med runt svart bord, buketter och växt på träpelare" },
+  { src: "/images/portfolio/portfolio-9.jpg", alt: "Matsal med bord och bänkar i trä, fårskinn och vit taklampa" },
+  { src: "/images/portfolio/portfolio-10.jpg", alt: "Balkonghörn med soffa, gröna kuddar, filt och murgröna" },
 ];
