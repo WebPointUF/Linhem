@@ -9,13 +9,13 @@ export default function Home() {
       {/* HERO – ersätt public/images/hero.jpg. Rekommenderat 2400×1400 px, motivet nära mitten. */}
       <section aria-label="LinHem" className="relative h-[60vh] w-full md:h-[85vh]">
         <h1 className="sr-only">LinHem – inredning och homestyling i Linköping</h1>
-        <Photo src={images.hero} alt="LinHems skyltfönster på S:t Larsgatan" ratio="h-full" sizes="100vw" priority />
+        <Photo src={images.hero} alt="LinHems skyltfönster med lampa, ljuslykta och kuddar" ratio="h-full" sizes="100vw" focus="object-[50%_55%]" priority />
       </section>
 
       <section id="om-oss" aria-labelledby="om-oss-rubrik" className="bg-taupe text-cream">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-16 md:px-10 md:py-24">
           {/* ersätt public/images/om-oss.jpg (stående, 4:5) */}
-          <Photo src={images.omOss} alt="Blomsterarrangemang på ett träbord i varmt ljus" ratio="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" className="rounded-xl" />
+          <Photo src={images.omOss} alt="Vita hortensior i en mörk vas på ett träbord i solljus" ratio="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" focus="object-[50%_45%]" className="rounded-xl" />
           <div className="max-w-[56ch]">
             <h2 id="om-oss-rubrik" className="text-5xl md:text-7xl">Om oss!</h2>
             <div className="mt-8 space-y-5 text-[1.05rem] leading-[1.8]">
