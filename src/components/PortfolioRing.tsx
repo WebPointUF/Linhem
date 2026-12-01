@@ -6,9 +6,10 @@ import { useRef, useState } from "react";
 type Item = { src: string; alt: string };
 
 /**
- * 3D-karusell: bilderna står på en ring och ligger still. Man bläddrar med pilknapparna,
+ * 3D-karusell: bilderna står på en stor ring och ligger still. Man bläddrar med pilknapparna,
  * tangentbordets vänster/höger, genom att svepa, eller genom att klicka på en bild bredvid.
- * "Nästa" snurrar ringen medurs (sett uppifrån): främsta bilden går åt vänster och bakom de andra.
+ * "Nästa" snurrar ringen medurs (sett uppifrån): främsta bilden roterar ut åt vänster ur bild, och nästa
+ * kommer in från höger. Bilder som är på väg runt baksidan syns aldrig.
  * Utseendet finns i globals.css (.p3d-*). Antal bilder styrs av `items`.
  */
 export default function PortfolioRing({ items }: { items: Item[] }) {
@@ -49,18 +50,23 @@ export default function PortfolioRing({ items }: { items: Item[] }) {
       >
         <div className="p3d-ring">
           {items.map((it, i) => {
-            // Avstånd från framsidan i antal steg → vinkel → skuggning (mörkast längst bak)
-            const d = (((i - step) % n) + n) % n;
-            const depth = (1 - Math.cos((2 * Math.PI * d) / n)) / 2;
+            // Signerat avstånd från framsidan i steg (-n/2 … n/2). 0 = främst.
+            let d = (((i - step) % n) + n) % n;
+            if (d > n / 2) d -= n;
+            const a = Math.abs(d);
+            // Bilderna närmast mitten syns; längre ut tonas de bort medan de roterar ut ur bild.
+            // De som är på väg runt baksidan är dolda (opacity 0 + backface-visibility) och syns aldrig bakom.
+            const visible = Math.max(0, Math.min(1, 1 - (a - 2) / 1.2));
+            const dim = Math.min(a, 2) / 2;
             return (
               <figure
-                key={it.src}
+                key={`${i}-${it.src}`}
                 className={`p3d-card ${i === active ? "" : "p3d-card--side"}`}
-                style={{ ["--i" as string]: i }}
+                style={{ ["--i" as string]: i, opacity: visible, pointerEvents: visible === 0 ? "none" : undefined }}
                 onClick={() => i !== active && jumpTo(i)}
               >
                 <Image src={it.src} alt={it.alt} fill sizes="(min-width: 768px) 300px, 62vw" className="object-cover object-center" draggable={false} />
-                <span className="p3d-shade" aria-hidden="true" style={{ opacity: depth * 0.72 }} />
+                <span className="p3d-shade" aria-hidden="true" style={{ opacity: dim * 0.5 }} />
               </figure>
             );
           })}

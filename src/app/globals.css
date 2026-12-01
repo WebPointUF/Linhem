@@ -127,19 +127,19 @@
 /* ---------- PortfolioRing: 3D-karusell som man bläddrar i ---------- */
 .p3d-stage {
   --w: clamp(190px, 24vw, 300px);          /* kortbredd */
-  --spread: 1.5;                            /* luft mellan korten (större = bredare ring) */
-  --r: calc(var(--w) * 0.5 / tan(180deg / var(--n)) * var(--spread)); /* ringens radie */
+  --gap: 1.12;                              /* avstånd mellan korten i kortbredder (större = mer luft) */
+  --r: calc(var(--w) * var(--gap) / (2 * sin(180deg / var(--n)))); /* ringens radie: korten får alltid samma avstånd, oavsett antal */
   --ease: cubic-bezier(0.65, 0, 0.25, 1);
   --move: 0.9s;                             /* tid för ett hopp */
   position: relative;
   height: calc(var(--w) + 4rem);
-  perspective: 1500px;
+  perspective: 1800px;
   perspective-origin: 50% 40%;
   overflow: hidden;
   touch-action: pan-y;                      /* sidled-svep tas av karusellen, vertikal scroll av sidan */
   user-select: none;
 }
-@media (min-width: 768px) { .p3d-stage { --spread: 2.1; } }
+@media (min-width: 768px) { .p3d-stage { --gap: 1.2; } }
 .p3d-ring {
   position: absolute;
   left: 50%;
@@ -161,6 +161,10 @@
   background: rgba(43, 38, 35, 0.2);
   box-shadow: 0 18px 40px -18px rgba(43, 38, 35, 0.55);
   transform: rotateY(calc(360deg / var(--n) * var(--i))) translateZ(var(--r));
+  /* baksidan visas aldrig: bilder som roterat förbi 90° är osynliga */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: opacity var(--move) var(--ease);
 }
 .p3d-card--side { cursor: pointer; }
 /* Skuggning efter djup sätts av komponenten (opacity), mörkast längst bak */
